@@ -7,10 +7,13 @@ function couvertsReservesLeJour(PDO $pdo, string $date): int
         "SELECT COALESCE(SUM(couverts), 0)
          FROM reservations
          WHERE statut = 'confirmee'
-           AND date_debut <= :date_jour
-           AND date_fin >= :date_jour"
+           AND date_debut <= :date_debut
+           AND date_fin >= :date_fin"
     );
-    $stmt->execute([':date_jour' => $date]);
+    $stmt->execute([
+        ':date_debut' => $date,
+        ':date_fin' => $date,
+    ]);
 
     return (int) $stmt->fetchColumn();
 }
